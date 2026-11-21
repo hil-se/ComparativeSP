@@ -1,0 +1,134 @@
+{
+  "1": {
+    "direct": {
+      "judgments": 10,
+      "raters": 2,
+      "group_time": 37.358999999999995,
+      "group_confidence": 4.2,
+      "between_rater_kappa": 0.18571428571428567,
+      "individual_consensus_kappa": 0.33066996321534103,
+      "respondents": 5,
+      "individual_time": 20.66
+    },
+    "comp": {
+      "judgments": 10,
+      "raters": 3,
+      "group_time": 75.053,
+      "group_confidence": 3.2,
+      "between_rater_kappa": 0.07231040564373899,
+      "individual_consensus_kappa": -0.028571428571428564,
+      "respondents": 5,
+      "individual_time": null
+    }
+  },
+  "2": {
+    "direct": {
+      "judgments": 11,
+      "raters": 2,
+      "group_time": 9.9,
+      "group_confidence": 3.3333333333333335,
+      "between_rater_kappa": 0.8549222797927462,
+      "individual_consensus_kappa": 0.27895708352561144,
+      "respondents": 3,
+      "individual_time": 10.471363636363636
+    },
+    "comp": {
+      "judgments": 10,
+      "raters": 2,
+      "group_time": 17.041999999999998,
+      "group_confidence": 4,
+      "between_rater_kappa": 0.0,
+      "individual_consensus_kappa": 0.28333333333333327,
+      "respondents": 3,
+      "individual_time": null
+    }
+  },
+  "3": {
+    "direct": {
+      "judgments": 10,
+      "raters": 2,
+      "group_time": 71.0,
+      "group_confidence": 3.4,
+      "between_rater_kappa": 0.6239554317548746,
+      "individual_consensus_kappa": 0.655672268907563,
+      "respondents": 5,
+      "individual_time": 26.25
+    },
+    "comp": {
+      "judgments": 10,
+      "raters": 3,
+      "group_time": 45.0,
+      "group_confidence": 3.8,
+      "between_rater_kappa": -0.011494252873563196,
+      "individual_consensus_kappa": 0.25249597423510456,
+      "respondents": 5,
+      "individual_time": 15.275666666666666
+    }
+  },
+  "4": {
+    "direct": {
+      "judgments": 13,
+      "raters": 2,
+      "group_time": 19.846153846153847,
+      "group_confidence": 4.25,
+      "between_rater_kappa": 0.7096774193548386,
+      "individual_consensus_kappa": 0.8548387096774193,
+      "respondents": 4,
+      "individual_time": 9.238076923076923
+    },
+    "comp": {
+      "judgments": 10,
+      "raters": 2,
+      "group_time": 15.2,
+      "group_confidence": 4,
+      "between_rater_kappa": 1.0,
+      "individual_consensus_kappa": 1.0,
+      "respondents": 4,
+      "individual_time": 8.907777777777778
+    }
+  },
+  "5": {
+    "direct": {
+      "judgments": 10,
+      "raters": 2,
+      "group_time": 46.4,
+      "group_confidence": 3.75,
+      "between_rater_kappa": 0.0,
+      "individual_consensus_kappa": 0.22360655737704915,
+      "respondents": 4,
+      "individual_time": 13.495000000000001
+    },
+    "comp": {
+      "judgments": 10,
+      "raters": 2,
+      "group_time": 24.2,
+      "group_confidence": 4.5,
+      "between_rater_kappa": -0.29629629629629634,
+      "individual_consensus_kappa": 0.2016491754122939,
+      "respondents": 4,
+      "individual_time": 17.049999999999997
+    }
+  },
+  "6": {
+    "direct": {
+      "judgments": 11,
+      "raters": 2,
+      "group_time": 27.90909090909091,
+      "group_confidence": 4,
+      "between_rater_kappa": -0.2795698924731182,
+      "individual_consensus_kappa": -0.1601774813344567,
+      "respondents": 5,
+      "individual_time": 8.454545454545455
+    },
+    "comp": {
+      "judgments": 10,
+      "raters": 3,
+      "group_time": 20.5,
+      "group_confidence": 4.2,
+      "between_rater_kappa": 0.07737726578306289,
+      "individual_consensus_kappa": 0.3333333333333333,
+      "respondents": 5,
+      "individual_time": 14.033333333333333
+    }
+  }
+}

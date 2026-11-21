@@ -1,0 +1,4 @@
+# Study records and their row hashes depend on exact bytes and line endings.
+*.csv -text whitespace=-trailing-space,cr-at-eol
+*.npz binary
+*.gz binary

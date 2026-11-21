@@ -1,0 +1,89 @@
+{
+  "regression": {
+    "source": "Results/Yu-Prefix/qwen8-yu-prefix-256-20261025/source-v1/Llama_Regression.py",
+    "sha256": "ef2143a5e4f1350de0fabd4d39890957179e97a891963a8c44d8f32c673f60d9",
+    "functions": [
+      "sha256",
+      "write_json",
+      "read_split",
+      "feature_identity",
+      "feature_path",
+      "load_features",
+      "metrics",
+      "fit_one"
+    ]
+  },
+  "pairwise": {
+    "source": "Results/Yu-Prefix/qwen8-yu-prefix-256-20261025/source-v1/Llama_RQ3.py",
+    "sha256": "fc3eb6d089c73641c576eb5a5d00f93fda8a43bd530bbd8c80f42060523bb931",
+    "functions": [
+      "tags",
+      "check_tags",
+      "stable_seed",
+      "sample_pairs",
+      "pair_loss",
+      "state_hash",
+      "save_csv",
+      "persist_pairs",
+      "evaluate_loss",
+      "spearman",
+      "fit_loss"
+    ]
+  },
+  "pairs_k1": {
+    "source": "Results/Yu-Prefix/qwen8-yu-prefix-256-20261025/source-v1/Llama_Comparative.py",
+    "sha256": "aaa590f7ee74b92b280b7f17c280aab592d8d1aaf30ff083ec46acd24f0356d0",
+    "functions": [
+      "sample_pairs"
+    ]
+  },
+  "sbert": {
+    "source": "Results/SBERT-Matched/matched-sbert-minilm-20261023/source/SBERT_Matched.py",
+    "sha256": "9d735b94edbaf3226be65a933b2b73c2abc5ad1d45d96ec2678917099cf9af68",
+    "functions": [
+      "encoder_config",
+      "pool_hidden",
+      "load_encoder",
+      "encode_texts",
+      "probe",
+      "embed"
+    ]
+  },
+  "qwen": {
+    "source": "Results/Yu-Prefix/qwen8-yu-prefix-256-20261025/source-v1/Qwen_Regression.py",
+    "sha256": "5850d4d5fcd211366ef54e730c09f76f9cb13c32d8c35ffc9fae80fa668ebce7",
+    "functions": [
+      "versions",
+      "format_inputs",
+      "pool_hidden",
+      "model_placement",
+      "loading_metadata",
+      "embed"
+    ]
+  },
+  "dedicated": {
+    "source": "Results/Embedding-Benchmark/embedding-five-models-256-20261106/source-v2/Embedding_Encoder.py",
+    "sha256": "7b6f3f9e13ecf5d16f2653caa06a81e3026dc1a41fefe4980171b64406689d82",
+    "functions": [
+      "pool",
+      "embed"
+    ]
+  },
+  "svm": {
+    "source": "Results/Qwen8-LinearSVM/qwen8-yu256-linearsvm-trainonly-20261109/source-v1/Qwen_LinearSVM_TrainOnly.py",
+    "sha256": "f47c9d27ba5e4326d55a34476a6ab7f98179bcb6b673f07009c4f904ab356595",
+    "functions": [
+      "pair_path",
+      "check_pairs",
+      "pair_match",
+      "fit_one"
+    ]
+  },
+  "signed_rank": {
+    "source": "manuscript_jss_20261117/analyze.py",
+    "functions": [
+      "signed_rank",
+      "holm"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "model_name": "intfloat/e5-large-v2",
+  "model_revision": "f169b11e22de13617baa190a028a32f3493550b6",
+  "model_type": "bert",
+  "model_recipe_sha256": {
+    "README.md": "478cc58fb7c5e4412a6c85f3fd0abb2898a1d7c2bc12db10d14892629e14d740",
+    "modules.json": "c6e29747481e8b5dd2b58401966aeac910de39092f90cda9a704b1545f902b04",
+    "1_Pooling/config.json": "56c469dba9e31869bb7dfceb9b3d76ac06549d1ba869509d8eb4e8aeb31d62d1",
+    "config.json": "2394ce5c9ffac96c88496de5d7a92f5d3fec1015b9d25f9f85545f13dfd7a269"
+  },
+  "embedding_dimension": 1024,
+  "max_length": 256,
+  "pooling": "attention-masked mean, followed by L2 normalization",
+  "embedding_batch_size": 32,
+  "encoder_dtype": "float32",
+  "padding_side": "right",
+  "input_prefix": "query: ",
+  "epochs": 1000,
+  "batch_size": 32,
+  "learning_rate": 0.001,
+  "adam_epsilon": 1e-07,
+  "lr_patience": 10,
+  "lr_factor": 0.3,
+  "lr_min_delta": 0.0001,
+  "min_learning_rate": 1e-06,
+  "checkpoint_selection": "lowest epoch training MAE; earlier epoch on ties"
+}

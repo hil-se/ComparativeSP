@@ -1,0 +1,21 @@
+{
+  "model_name": "Qwen/Qwen3-Embedding-8B",
+  "model_revision": "1d8ad4ca9b3dd8059ad90a75d4983776a23d44af",
+  "model_type": "qwen3",
+  "max_length": 256,
+  "pooling": "last non-padding token, followed by L2 normalization",
+  "embedding_batch_size": 16,
+  "gpu_memory": "80GiB",
+  "cpu_memory": "64GiB",
+  "padding_side": "left",
+  "input_prefix": "Instruct: You are an expert in agile development. Now you need to estimate story points for the following backlog items.\nQuery:",
+  "epochs": 1000,
+  "batch_size": 32,
+  "learning_rate": 0.001,
+  "adam_epsilon": 1e-07,
+  "lr_patience": 10,
+  "lr_factor": 0.3,
+  "lr_min_delta": 0.0001,
+  "min_learning_rate": 1e-06,
+  "checkpoint_selection": "lowest epoch training MAE; earlier epoch on ties"
+}

@@ -1,0 +1,58 @@
+{
+  "results/regression/SBERT.json": {
+    "original": "Results/SBERT-Matched/matched-sbert-minilm-20261023/regression/all_metrics.json",
+    "sha256": "1f1a1ac39726fe73910e101048239df8de93effd64ea53a2bfad9af7a759dc74"
+  },
+  "results/regression/Qwen3.json": {
+    "original": "Results/Yu-Prefix-Regression/qwen8-yu-prefix256-20261025/all_metrics.json",
+    "sha256": "b5c2afa9a9ebaf94128ba1543f0606da3d7806d03aa55f0672df36856fd62edc"
+  },
+  "results/regression/ModernBERT.json": {
+    "original": "Results/Dedicated-Embedding-Regression/modernbert-256-20261106/all_metrics.json",
+    "sha256": "4fa44b8a3fc1e33a055af378f682d83ef79315414aad93e0bf824daef5a4b885"
+  },
+  "results/regression/BGE.json": {
+    "original": "Results/Dedicated-Embedding-Regression/bge-256-20261106/all_metrics.json",
+    "sha256": "65309b9df3e231385eb0f2140de672336ce7c2a1d41e482fc7d6e86ec72d321f"
+  },
+  "results/regression/E5.json": {
+    "original": "Results/Dedicated-Embedding-Regression/e5-256-20261106/all_metrics.json",
+    "sha256": "dfeb97aa145a437dd3dd740a52dfdb9d7d0dd0397cff2174f7152721841d83c9"
+  },
+  "results/comparative/k-1.json": {
+    "original": "Results/Yu-Prefix/qwen8-yu-prefix-256-20261025/Qwen8-Yu/k-1/all_metrics.json",
+    "sha256": "254dedfebde820b2b106e7d7bd40f293d6ac044135c28528a82aa7b49e8c2c73"
+  },
+  "results/comparative/k-2.json": {
+    "original": "Results/Yu-Prefix/qwen8-yu-prefix-256-20261025/Qwen8-Yu/k-2/all_metrics.json",
+    "sha256": "7862e8f85774c95fca4735215dd54da4c30f3624d0365a03182b270a1dbf4895"
+  },
+  "results/comparative/k-3.json": {
+    "original": "Results/Yu-Prefix/qwen8-yu-prefix-256-20261025/Qwen8-Yu/k-3/all_metrics.json",
+    "sha256": "009c9d6a295653b48330c9121ce5fb7e2587db4f4e52263ac3d235583324f680"
+  },
+  "results/comparative/k-4.json": {
+    "original": "Results/Yu-Prefix/qwen8-yu-prefix-256-20261025/Qwen8-Yu/k-4/all_metrics.json",
+    "sha256": "f16ccde009f5607516c039f0c28226fa63cb8b3b8a74ad36b110f96e29cdb5a8"
+  },
+  "results/comparative/k-5.json": {
+    "original": "Results/Yu-Prefix/qwen8-yu-prefix-256-20261025/Qwen8-Yu/k-5/all_metrics.json",
+    "sha256": "660f47617f558591cfe51ef67024bd9a2735b86c7d84918c6a49fb7e16e601a0"
+  },
+  "results/comparative/k-10.json": {
+    "original": "Results/Yu-Prefix/qwen8-yu-prefix-256-20261025/Qwen8-Yu/k-10/all_metrics.json",
+    "sha256": "99995e07975e5bb038434dcd3ae0a39c31af13e3bb466a664a1ceadd51720e7f"
+  },
+  "results/comparative/linearsvm.csv": {
+    "original": "Results/Qwen8-LinearSVM/qwen8-yu256-linearsvm-trainonly-20261109/all_metrics.csv",
+    "sha256": "c1faa116af8300915fe17095a03a5b925aa438eed801c41700d634ca1784041e"
+  },
+  "results/comparative/linearsvm_pair_hashes.json": {
+    "original": "Results/Qwen8-LinearSVM/qwen8-yu256-linearsvm-trainonly-20261109/reference_pairs.json",
+    "sha256": "092292060c21d51922d10ce631fdd1e58038e8785940773005e310df6c707dee"
+  },
+  "results/test_predictions.csv.gz": {
+    "original": "Test-predictions CSVs for the five regression runs and the Qwen3 comparative runs named above. One row per fit in archived test-row order.",
+    "sha256": "28bec8d3cc9eb66a36692b288895084abb0237f0ccc8700fbdd5830eb46346bc"
+  }
+}
