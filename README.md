@@ -4,15 +4,15 @@ This repository reproduces the November 17, 2026 JSS draft of *Efficient Story P
 
 ## Reproduce the paper
 
-Use Python 3.11 or newer. From the repository root, run the following commands.
+Use Python 3.11. From the repository root, run the following commands.
 
 ```sh
-python3 -m venv .venv
+python3.11 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python reproduce.py
 ```
 
-The last command runs offline on a CPU. It checks the split and result hashes, matches saved test predictions to their issue rows and labels, recomputes per-seed metrics, averages seeds within project, and then gives each project equal weight. It also runs the exact paired project tests and checks the plotted points in the generated PDF. Use `--out PATH` to select another output directory.
+The replay runs offline on a CPU. It scores the saved predictions against the held-out issues, averages the ten seeds within each project, and gives each of the 16 projects equal weight. It writes the tables, paired tests, and Figure 6 to `output/`. Use `--out PATH` to choose another directory.
 
 | Paper result | Generated file in `output/` | Evidence |
 |---|---|---|
@@ -23,7 +23,7 @@ The last command runs offline on a CPU. It checks the split and result hashes, m
 | Tables 6 and 7, human judgments | `table6.csv`, `table7.csv` | Paper-level professional summaries and recalculated student-team measures |
 | Figure 6, pair-budget sweep | `figure6.csv`, `figure6.pdf` | Four series at 1, 2, 3, 4, 5 and 10 pairs per training item |
 
-The program checks all 432 modeling-table values, all 120 entries in Tables 6 and 7, and all 24 Figure 6 points against the verified manuscript. Tables 4 and 5 are transcriptions. `reference/manuscript.json` contains the extracted reference values and the manuscript PDF hash. The analysis calculates model results before comparing them with that file.
+Tables 4 and 5 transcribe the study design. For comparison, `reference/manuscript.json` contains the values extracted from the manuscript.
 
 ## Data and scope
 

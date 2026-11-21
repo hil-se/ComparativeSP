@@ -2,12 +2,6 @@
   "model_name": "BAAI/bge-large-en-v1.5",
   "model_revision": "d4aa6901d3a41ba39fb536a557fa166f842b0e09",
   "model_type": "bert",
-  "model_recipe_sha256": {
-    "README.md": "9ffeb4467f293416c1f7642e64ae0bd44778fa182ce1165196e8a0329a34fd80",
-    "modules.json": "84e40c8e006c9b1d6c122e02cba9b02458120b5fb0c87b746c41e0207cf642cf",
-    "1_Pooling/config.json": "e54c164a07274f2eb45bb724f54a79d1efcc90c41573887cd9a29aeee0597352",
-    "config.json": "446712fac367857b4b1302762fe1cd7bfa8b3c4b77b4dc5d77c4025407660896"
-  },
   "embedding_dimension": 1024,
   "max_length": 256,
   "pooling": "CLS first token, followed by L2 normalization",

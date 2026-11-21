@@ -2,12 +2,6 @@
   "model_name": "nomic-ai/modernbert-embed-base",
   "model_revision": "d556a88e332558790b210f7bdbe87da2fa94a8d8",
   "model_type": "modernbert",
-  "model_recipe_sha256": {
-    "README.md": "c3f3cf74b304397141dfb4c2dcf649d3c5d2a5e4003232c3fe80d50b3ee6ca98",
-    "modules.json": "84e40c8e006c9b1d6c122e02cba9b02458120b5fb0c87b746c41e0207cf642cf",
-    "1_Pooling/config.json": "1c8bc7bd750c5c20d8707f1c5c578f5d69bb3d1d5ebcf4b2fde5128de154ec1c",
-    "config.json": "dea4708ed1a6df7306b483037750464a96e77ccb0c7e88f4f61a0116944a71dd"
-  },
   "embedding_dimension": 768,
   "max_length": 256,
   "pooling": "attention-masked mean, followed by L2 normalization",

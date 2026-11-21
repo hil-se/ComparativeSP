@@ -1,3 +1,2 @@
-# Regenerate all paper tables and Figure 6 from saved predictions.
-pypdf==6.21.4
+numpy==1.26.4
 reportlab==4.5.1

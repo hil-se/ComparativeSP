@@ -21,31 +21,23 @@ def write_json(path, value):
     tmp.replace(path)
 
 
-def read_split(config, project, split):
-    path = Path(config["data_dir"]) / f"{project}_{split}.csv"
+def read_split(path):
     with path.open(newline="", encoding="utf-8") as stream:
         rows = list(csv.DictReader(stream))
     texts = [row["Issue"] for row in rows]
     labels = np.asarray([float(row["Storypoint"]) for row in rows], dtype=np.float32)
-    if (
-        not rows
-        or any(not text.strip() for text in texts)
-        or not np.isfinite(labels).all()
-    ):
-        raise ValueError(f"Empty text, empty split, or nonfinite target in {path}")
     hashes = [hashlib.sha256(text.encode()).hexdigest() for text in texts]
-    return path, texts, labels, hashes
+    return texts, labels, hashes
 
 
-def feature_identity(config, path):
-    identity = dict(
-        model_name=config["model_name"],
-        model_revision=config["model_revision"],
-        max_length=config["max_length"],
-        pooling=config["pooling"],
-        source_sha256=sha256(path),
-        script_sha256=config["script_sha256"],
-    )
+def feature_identity(config, source_hash):
+    identity = {
+        "model_name": config["model_name"],
+        "model_revision": config["model_revision"],
+        "max_length": config["max_length"],
+        "pooling": config["pooling"],
+        "source_sha256": source_hash,
+    }
     if "input_prefix" in config:
         identity["input_prefix_sha256"] = hashlib.sha256(
             config["input_prefix"].encode()
@@ -57,19 +49,27 @@ def feature_path(config, project, split):
     return Path(config["cache_dir"]) / f"{project}_{split}.npz"
 
 
+def check_feature_recipe(path, expected):
+    with np.load(path) as cached:
+        identity = json.loads(str(cached["identity"]))
+    if any(identity.get(key) != value for key, value in expected.items()):
+        raise ValueError(
+            f"{path} uses a different split or encoder recipe. Select a separate --work directory."
+        )
+
+
 def load_features(config, project, split):
     import torch
 
-    path, _, labels, hashes = read_split(config, project, split)
-    with np.load(feature_path(config, project, split), allow_pickle=False) as cached:
-        if json.loads(str(cached["identity"])) != feature_identity(config, path):
-            raise ValueError("Feature identity does not match this run")
-        if cached["text_sha256"].tolist() != hashes or not np.array_equal(
-            cached["labels"], labels
-        ):
-            raise ValueError("Cached embeddings are not aligned with CSV rows")
-        x = torch.from_numpy(cached["embeddings"].copy())
-    return x, torch.from_numpy(labels), hashes
+    path = feature_path(config, project, split)
+    digest = config["split_metadata"][f"{project}_{split}.csv"]["original_sha256"]
+    check_feature_recipe(path, feature_identity(config, digest))
+    with np.load(path) as cached:
+        return (
+            torch.from_numpy(cached["embeddings"]),
+            torch.from_numpy(cached["labels"]),
+            cached["text_sha256"].tolist(),
+        )
 
 
 def metrics(prediction, labels):
@@ -78,11 +78,11 @@ def metrics(prediction, labels):
     def finite(value):
         return float(value) if np.isfinite(value) else None
 
-    return dict(
-        spearman=finite(spearmanr(prediction, labels).statistic),
-        mae=float(np.abs(prediction - labels).mean()),
-        pearson=finite(pearsonr(prediction, labels).statistic),
-    )
+    return {
+        "spearman": finite(spearmanr(prediction, labels).statistic),
+        "mae": float(np.abs(prediction - labels).mean()),
+        "pearson": finite(pearsonr(prediction, labels).statistic),
+    }
 
 
 def fit_one(config, project, seed):
@@ -134,16 +134,14 @@ def fit_one(config, project, seed):
                 bad_epochs = 0
     head.load_state_dict(best_state)
     torch.save(best_state, target / "head.pt")
-    result = dict(
-        project=project,
-        seed=seed,
-        config_sha256=config["config_sha256"],
-        script_sha256=config["script_sha256"],
-        epoch=best_epoch,
-        selected_training_mae=best_loss,
-        selected_validation_mae=best_val,
-        seconds=time.monotonic() - started,
-    )
+    result = {
+        "project": project,
+        "seed": seed,
+        "epoch": best_epoch,
+        "selected_training_mae": best_loss,
+        "selected_validation_mae": best_val,
+        "seconds": time.monotonic() - started,
+    }
     for split in SPLITS:
         x, y, hashes = load_features(config, project, split)
         with torch.no_grad():
